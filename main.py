@@ -9,11 +9,14 @@ def main() -> None:
         except TypeError:
             continue
 
+    teams = [i for i in range(teams)] # type: ignore Make teams a list
+
     if teams != None:
         # Importing gui creates and configures the Tk root window, so it has to be imported after the prompt
         import gui
 
         gui.open_scoreboard(teams)
+        gui.open_turns(teams, 0)
         gui.root.mainloop()
 
 

@@ -3,11 +3,14 @@
 import tkinter as tk
 
 
-def open_scoreboard(teams) -> None:
+def open_scoreboard(teams: list[int]) -> None:
     """A function to open the scoreboard of Jeopardy!"""
     # Create a secondary window linked to the main root window
+    global teamm
+    teamm = teams.copy()
 
     scoreboard = tk.Toplevel(root)
+    scoreboard.protocol("WM_DELETE_WINDOW", lambda: None) # Don't allow the window to close
     scoreboard.title("Scoreboard")
     scoreboard.geometry("640x360")
     scoreboard.attributes("-topmost", True)
@@ -21,7 +24,7 @@ def open_scoreboard(teams) -> None:
             if row == 0:
                 bg = "#060ce9"
                 fg = "#E5E5E5"
-                if row + 1 + column > teams:
+                if row + 1 + column > len(teams):
                     bg = "#3c3fb3"
                     fg = "#C2C2C2"
 
@@ -37,7 +40,7 @@ def open_scoreboard(teams) -> None:
             else:
                 bg = "#060ce9"
                 fg = "#E5E5E5"
-                if row + 1 + column + 2 > teams:
+                if row + 1 + column + 2 > len(teams):
                     bg = "#3c3fb3"
                     fg = "#C6CBD0"
 
@@ -56,11 +59,17 @@ def open_scoreboard(teams) -> None:
 
 def open_question(row: int, column: int) -> None:
     """A function to open questions after button clicks and increment the score accordingly."""
+    def exit_question():
+        question.destroy()
+        turn.set(turn.get()+1)
+        visual_turn.set(f"Team {turn.get() % len(teamm) + 1}")
+
     global score
     # Disable the button after use
     buttons[(row, column)].config(state=tk.DISABLED)
     score += int(buttons[(row, column)].cget("text").strip("$"))
     question = tk.Toplevel(root)
+    question.protocol("WM_DELETE_WINDOW", exit_question) # Closing the window with the X still changes the current team
 
     question.title("QUESTION")
     question.configure(background="#060ce9")
@@ -68,7 +77,7 @@ def open_question(row: int, column: int) -> None:
 
     exit_button = tk.Button(
         question,
-        command=question.destroy,
+        command=exit_question,
         background="#060ce9",
         borderwidth=2,
         relief="solid",
@@ -77,6 +86,30 @@ def open_question(row: int, column: int) -> None:
         text="Exit",
     )
     exit_button.pack(side="bottom", anchor="e", ipadx=15)
+
+
+def open_turns(teams:list[int], team_turn:int) -> None:
+    turns = tk.Toplevel(root)
+    turns.protocol("WM_DELETE_WINDOW", lambda: None) # The window cannot be closed
+    turns.title("Turn")
+    turns.geometry("160x90")
+    turns.configure(background="#060ce9")
+    turns.attributes("-topmost", True)
+
+    # Making the current turn global for the whole in-file program's use
+    global turn, visual_turn
+    turn = tk.IntVar(value=team_turn) # IntVar semi-auto increments
+
+    visual_turn = tk.StringVar(value=f"Team {turn.get() % len(teams) + 1}")
+    visual_turn_label = tk.Label(
+        turns,
+        textvariable=visual_turn,
+        background="#060ce9",
+        font=("Bahnschrift SemiBold Condensed", 35),
+        fg="#D9D9D9",
+    )
+    
+    visual_turn_label.pack(anchor='center')
 
 
 root = tk.Tk()
