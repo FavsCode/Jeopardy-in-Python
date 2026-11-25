@@ -1,6 +1,7 @@
 """gui.py - The graphics generation of Jeopardy! in Python."""
 
 import tkinter as tk
+from time import sleep
 
 
 def open_scoreboard(teams: list[int]) -> None:
@@ -112,6 +113,32 @@ def open_turns(teams:list[int], team_turn:int) -> None:
     visual_turn_label.pack(anchor='center')
 
 
+def check_done() -> None:
+    if all(button.cget("state") == tk.DISABLED for button in buttons.values()):
+        done = tk.Toplevel(root)
+        done.title("DONE!")
+        done.configure(background="#242432")
+        done.state("zoomed")
+
+        done_text = tk.Label(
+            done,
+            bg='#060ce9',
+            fg="#E1B530",
+            text='All Done!'
+        )
+        done_text.pack()
+
+        root.after(5000, root.destroy)
+        return
+    else:
+        root.after(100, check_done)
+
+
+def run():
+    root.after(100, check_done)
+    root.mainloop()
+
+
 root = tk.Tk()
 score = 0
 # Setting the main window properties
@@ -160,3 +187,4 @@ for row in range(1, 6):  # Starting on row 1! (0, 1, 2...)
         )
         buttons[(row, column)] = button
         button.grid(row=row, column=column, sticky="nsew")
+

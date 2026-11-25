@@ -19,16 +19,16 @@
 
 - [/] Make button logic (redirect to an empty screen for now)
 - [/] Make an exit button ;)
-- [/] Track score incrementation
+- [ ] Track score incrementation
 - [/] Add the ability to choose an amount of teams (2 to 6)
 - [/] Add turn-based logic
-- [ ] Add a sensor to end the program for a cleared board
+- [/] Add a sensor to end the program for a cleared board
 - [ ] Add a winner calculator (very easy)
 
 ### Mid-level UI
 
 - [ ] Add text placeholders on questions
-- [ ] Add "team selected" up top
+- [/] Add "team selected" up top
 - [ ] Add timer placeholder (visual number countdown)
 - [ ] Add right/wrong buttons
 - [ ] Add right/wrong glow (screen fills with red or green and the words for a few seconds)

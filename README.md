@@ -11,7 +11,7 @@
 
 ## Current Functionality
 
-A functioning *Jeopardy!* board with no questions, a static scoreboard, and team-selection logic.
+A functioning *Jeopardy!* board with no questions, a static scoreboard, team-selection logic, and cleared-board sensing.
 
 ## Planned Functionality
 
