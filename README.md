@@ -2,7 +2,7 @@
 
 *Jeopardy!* in Python is exactly what it sounds like. The popular American game show, *Jeopardy!*, made for custom-playthroughs in Python! This project is targeted mostly towards classroom settings, but it can also be used in casual, work, and family environments for a shot at the game of *Jeopardy!* without all of the extra knowledge.
 
-**V0.6.0.**
+**V0.7.1.**
 
 ## Tech Stack
 
@@ -11,7 +11,7 @@
 
 ## Current Functionality
 
-A functioning *Jeopardy!* board with no questions, a static scoreboard, team-selection logic, and cleared-board sensing.
+A (currently not) functioning *Jeopardy!* board with no questions, a static scoreboard, team-selection logic, and cleared-board sensing.
 
 ## Planned Functionality
 
@@ -23,7 +23,6 @@ A fairly accurate copy of *Jeopardy!* adapted for a classroom setting with teams
 - Customizable team counts
 - Automatic winner selection and congratulations
 - Question timers
-- "Stealing" mode/logic
 - Custom categories and questions
 
 **And possibly...**
@@ -88,8 +87,13 @@ Jeopardy!/
 ├── docs/
 │   └── PLAN.md         # Project definition and checklist
 │
+├── gui/  
+│   ├── __init__.py     # Initializes gui/ as a module
+|   ├── app.py          # The main visual generation
+|   ├── question.py     # The visual question presentation and logic
+|   └── scoreboard.py   # The scoreboard logic
+|
 ├── .gitignore          # Ignoring cache or extra files in the push
-├── gui.py              # The graphics of the program     
 ├── main.py             # The main entry point of the program         
 ├── README.md           # The project description and overview
 └── requirements.txt    # The project installation requirements to run

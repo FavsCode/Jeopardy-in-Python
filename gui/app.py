@@ -1,0 +1,129 @@
+"""app.py - The main visual application of Jeopardy! in Python"""
+
+import tkinter as tk
+
+from question import open_question
+from scoreboard import open_scoreboard
+
+
+def open_turn(
+    teams: list[int],
+    team_turn: int,
+    width: str | int | None = None,
+    length: str | int | None = None,
+) -> None:
+    """Open the Turn window.
+
+    Args:
+        teams: The teams in play represented as numbers.
+        team_turn: The current team playing.
+        width: The set width of the window.
+        length: the set length of the window.
+    """
+
+    # Setup
+    win_turn = tk.Toplevel(root)
+    win_turn.attributes("-topmost", True)
+
+    win_turn.title("Turn")
+    if width and length:  # noqa: SIM102
+        # Check if the ratio is 16:9 (assuming width can be turned into an int)
+        if int(width) * 9 / 16 != int(length):
+            width = 320
+            length = 180
+
+    win_turn.geometry(str(width) + "x" + str(length))
+    win_turn.configure(background="#060ce9")
+
+    win_turn.protocol("WM_DELETE_WINDOW", lambda: None)  # The window cannot be closed
+
+    # (numerical/visual) Turn management logic
+    num_turn = tk.IntVar(value=team_turn)  # IntVar semi-auto increments
+    vis_turn = tk.StringVar(
+        value=f"Team {num_turn.get() % len(teams) + 1}"
+    )  # Loops back around the team selector once the current turn exceeds the # of teams
+
+    vis_turn_label = tk.Label(
+        win_turn,
+        textvariable=vis_turn,
+        background="#060ce9",
+        font=("Bahnschrift SemiBold Condensed", 35),
+        fg="#D9D9D9",
+    )
+    vis_turn_label.pack(anchor="center")
+
+
+def check_done() -> None:
+    """Checks if the board is cleared."""
+    if all(button.cget("state") == tk.DISABLED for button in buttons.values()):
+        done = tk.Toplevel(root)
+
+        done.title("DONE!")
+        done.configure(background="#242432")
+        done.state("zoomed")
+
+        done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
+        done_text.pack()
+
+        if not open_question():  # Only run if the final question has been answered
+            root.after(
+                5000, root.destroy
+            )  # After 5 seconds of the "Done" screen, end the program
+        return
+    else:
+        root.after(100, check_done)  # Every second, check if the program finshed.
+
+
+def run(teams: list[int]) -> None:
+    """Begin the board checking loop and run the program."""
+    open_scoreboard(teams) # The inital functions also initialize the root
+    open_turn(teams, 1) # Team #1 will always have the first turn
+    root.after(100, check_done)
+    root.mainloop()
+
+root = tk.Tk()
+
+# Setting the main window properties
+root.title("Jeopardy! in Python")
+root.configure(background="#060ce9")
+root.state("zoomed")
+
+# Adding and configuring the header row
+root.rowconfigure(0, weight=1, minsize=100)  # Minsize set to avoid squishing
+
+for i in range(6):
+    root.columnconfigure(
+        i, weight=1
+    )  # Stretch the grid into proportion by ensuring all extra column space is allocated to the widgets
+
+    label = tk.Label(
+        root,
+        background="#060ce9",
+        borderwidth=4,
+        relief="solid",
+        font=("Bahnschrift SemiBold Condensed", 35),
+        fg="#D9D9D9",
+        text=i + 1,
+    )
+    label.grid(row=0, column=i, sticky="nsew")
+
+# Making the buttons
+buttons = {}
+for row in range(1, 6):  # Starting on row 1 (the row below the header row)!
+    root.rowconfigure(row, weight=1)
+
+    for column in range(6):
+        button = tk.Button(
+            root,
+            command=lambda r=row, c=column: open_question(r, c),
+            background="#060ce9",
+            padx=0,
+            pady=0,
+            borderwidth=3,
+            relief="solid",
+            font=("Bahnschrift SemiBold Condensed", 70, "bold"),
+            fg="#E1B530",
+            text=f"${(row) * 200}",  # So row 0 is $200 and so on...
+        )
+        buttons[(row, column)] = button
+        button.grid(row=row, column=column, sticky="nsew")

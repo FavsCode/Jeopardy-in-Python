@@ -1,23 +1,27 @@
 """main.py - The main entry point of the program."""
 
+from gui.app import run
+
 
 def main() -> None:
+    """The main entry point of the program.
+    
+    Raises:
+        ValueError: If the inputted team number is invalid
+    """
     teams = None
+    
+    # 2 teams minimum; 6 teams maximum
     while teams not in range(2, 7):
         try:
             teams = int(input("How many teams would you like to play with? "))
         except ValueError:
             continue
 
-    teams = [i for i in range(teams)] # type: ignore Make teams a list
+    # Make teams a list and begin at one for convenience.
+    teams = [i for i in range(1, teams + 1)] # type: ignore
 
-    
-    # Importing gui creates and configures the Tk root window, so it has to be imported after the prompt
-    import gui
-
-    gui.open_scoreboard(teams)
-    gui.open_turns(teams, 0)
-    gui.run()
+    run(teams)
 
 
 if __name__ == "__main__":
