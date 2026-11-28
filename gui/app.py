@@ -2,8 +2,8 @@
 
 import tkinter as tk
 
-from question import open_question
-from scoreboard import open_scoreboard
+from .question import open_question
+from .scoreboard import open_scoreboard
 
 
 def open_turn(
@@ -38,6 +38,7 @@ def open_turn(
     win_turn.protocol("WM_DELETE_WINDOW", lambda: None)  # The window cannot be closed
 
     # (numerical/visual) Turn management logic
+    global num_turn, vis_turn # Idk how else to solve the problem of the turn-based dependencies
     num_turn = tk.IntVar(value=team_turn)  # IntVar semi-auto increments
     vis_turn = tk.StringVar(
         value=f"Team {num_turn.get() % len(teams) + 1}"
@@ -52,6 +53,10 @@ def open_turn(
     )
     vis_turn_label.pack(anchor="center")
 
+def question_closed(teams):
+    num_turn.set(num_turn.get()+1)
+    vis_turn.set(f"Team {num_turn.get() % len(teams) + 1}")
+    check_done()
 
 def check_done() -> None:
     """Checks if the board is cleared."""
@@ -65,13 +70,10 @@ def check_done() -> None:
         done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
         done_text.pack()
 
-        if not open_question(root=root):  # Only run if the final question has been answered
-            root.after(
-                5000, root.destroy
-            )  # After 5 seconds of the "Done" screen, end the program
-        return
-    else:
-        root.after(100, check_done)  # Every second, check if the program finshed.
+        
+        root.after(
+            5000, root.destroy
+        )  # After 5 seconds of the "Done" screen, end the program
 
 
 def run(teams: list[int]) -> None:
@@ -81,7 +83,6 @@ def run(teams: list[int]) -> None:
 
     open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
     open_turn(teamss, 1) # Team #1 will always have the first turn
-    root.after(100, check_done)
     root.mainloop()
 
 
@@ -119,7 +120,11 @@ for row in range(1, 6):  # Starting on row 1 (the row below the header row)!
     for column in range(6):
         button = tk.Button(
             root,
-            command=lambda r=row, c=column: open_question(root, teams=teamss, buttons=buttons, row=r, column=c),
+            command=lambda r=row, c=column: open_question(root,  
+                                                          buttons=buttons, 
+                                                          row=r, 
+                                                          column=c, 
+                                                          on_close=lambda: question_closed(teamss)),
             background="#060ce9",
             padx=0,
             pady=0,
