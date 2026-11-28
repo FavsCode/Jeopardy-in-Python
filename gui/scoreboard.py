@@ -1,7 +1,10 @@
+'''scoreboard.py - The technical and visual score logic of Jeopardy! in Python.'''
+import tkinter as tk
 
-def open_scoreboard(teams: list[int]) -> None:
+
+def open_scoreboard(root, teams: list[int]) -> None:
     """A function to open the scoreboard of Jeopardy!"""
-    # Create a secondary window linked to the main root window
+    # Create a secondry window linked to the main root window
     global teamm
     teamm = teams.copy()
 

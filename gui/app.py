@@ -79,7 +79,7 @@ def run(teams: list[int]) -> None:
     global teamss
     teamss = teams.copy()
 
-    open_scoreboard(teamss) # The inital functions also initialize the root
+    open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
     open_turn(teamss, 1) # Team #1 will always have the first turn
     root.after(100, check_done)
     root.mainloop()

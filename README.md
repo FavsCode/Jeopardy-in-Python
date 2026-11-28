@@ -2,7 +2,7 @@
 
 *Jeopardy!* in Python is exactly what it sounds like. The popular American game show, *Jeopardy!*, made for custom-playthroughs in Python! This project is targeted mostly towards classroom settings, but it can also be used in casual, work, and family environments for a shot at the game of *Jeopardy!* without all of the extra knowledge.
 
-**V0.7.2.**
+**V0.8.0.**
 
 ## Tech Stack
 
@@ -11,7 +11,7 @@
 
 ## Current Functionality
 
-A (currently not) functioning *Jeopardy!* board with no questions, a static scoreboard, team-selection logic, and cleared-board sensing.
+A functioning *Jeopardy!* board with no questions, a static scoreboard, team-selection logic, and cleared-board sensing.
 
 ## Planned Functionality
 

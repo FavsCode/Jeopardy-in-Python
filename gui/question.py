@@ -1,4 +1,4 @@
-'''question.py - The question-based logic of the app, like the score and question content.'''
+'''question.py - The question-based logic of Jeopardy! in Python, like the score and question content.'''
 import tkinter as tk
 
 
