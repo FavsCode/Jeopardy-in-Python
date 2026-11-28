@@ -65,7 +65,7 @@ def check_done() -> None:
         done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
         done_text.pack()
 
-        if not open_question():  # Only run if the final question has been answered
+        if not open_question(root=root):  # Only run if the final question has been answered
             root.after(
                 5000, root.destroy
             )  # After 5 seconds of the "Done" screen, end the program
@@ -76,10 +76,14 @@ def check_done() -> None:
 
 def run(teams: list[int]) -> None:
     """Begin the board checking loop and run the program."""
-    open_scoreboard(teams) # The inital functions also initialize the root
-    open_turn(teams, 1) # Team #1 will always have the first turn
+    global teamss
+    teamss = teams.copy()
+
+    open_scoreboard(teamss) # The inital functions also initialize the root
+    open_turn(teamss, 1) # Team #1 will always have the first turn
     root.after(100, check_done)
     root.mainloop()
+
 
 root = tk.Tk()
 
@@ -115,7 +119,7 @@ for row in range(1, 6):  # Starting on row 1 (the row below the header row)!
     for column in range(6):
         button = tk.Button(
             root,
-            command=lambda r=row, c=column: open_question(r, c),
+            command=lambda r=row, c=column: open_question(root, teams=teamss, buttons=buttons, row=r, column=c),
             background="#060ce9",
             padx=0,
             pady=0,
