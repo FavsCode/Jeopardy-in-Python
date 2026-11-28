@@ -9,8 +9,6 @@ from .scoreboard import open_scoreboard
 def open_turn(
     teams: list[int],
     team_turn: int,
-    width: str | int | None = None,
-    length: str | int | None = None,
 ) -> None:
     """Open the Turn window.
 
@@ -25,12 +23,8 @@ def open_turn(
     win_turn = tk.Toplevel(root)
     win_turn.attributes("-topmost", True)
 
-    win_turn.title("Turn")
-    if width and length:  # noqa: SIM102
-        # Check if the ratio is 16:9 (assuming width can be turned into an int)
-        if int(width) * 9 / 16 != int(length):
-            width = 320
-            length = 180
+    width = 320
+    length = 180
 
     win_turn.geometry(str(width) + "x" + str(length))
     win_turn.configure(background="#060ce9")
@@ -82,7 +76,7 @@ def run(teams: list[int]) -> None:
     teamss = teams.copy()
 
     open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
-    open_turn(teamss, 1) # Team #1 will always have the first turn
+    open_turn(teams=teamss, team_turn=1) # Team #1 will always have the first turn
     root.mainloop()
 
 

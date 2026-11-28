@@ -1,8 +1,4 @@
 """main.py - The main entry point of the program."""
-
-from gui.app import run
-
-
 def main() -> None:
     """The main entry point of the program.
     
@@ -10,7 +6,7 @@ def main() -> None:
         ValueError: If the inputted team number is invalid
     """
     teams = None
-    
+
     # 2 teams minimum; 6 teams maximum
     while teams not in range(2, 7):
         try:
@@ -21,6 +17,8 @@ def main() -> None:
     # Make teams a list and begin at one for convenience.
     teams = [i for i in range(1, teams + 1)] # type: ignore
 
+    # Run the program. 
+    from gui.app import run # noqa: I001 Imported late to avoid the window's early opening
     run(teams)
 
 
