@@ -9,7 +9,7 @@ from .scoreboard import open_scoreboard
 def open_turn(
     teams: list[int],
     team_turn: int,
-) -> None:
+) -> tk.Toplevel:
     """Open the Turn window.
 
     Args:
@@ -47,6 +47,8 @@ def open_turn(
     )
     vis_turn_label.pack(anchor="center")
 
+    return win_turn
+
 def question_closed(teams):
     num_turn.set(num_turn.get()+1)
     vis_turn.set(f"Team {num_turn.get() % len(teams) + 1}")
@@ -65,68 +67,73 @@ def check_done() -> None:
         done_text.pack()
 
         
-        root.after(
-            5000, root.destroy
+        root.after( # type:ignore
+            5000, root.destroy #type:ignore root will not be None when the program is run
         )  # After 5 seconds of the "Done" screen, end the program
 
+root = None
+buttons = {}
 
 def run(teams: list[int]) -> None:
     """Begin the board checking loop and run the program."""
     global teamss
     teamss = teams.copy()
 
-    open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
-    open_turn(teams=teamss, team_turn=1) # Team #1 will always have the first turn
-    root.mainloop()
+    global root, buttons
+    root = tk.Tk()
+    
 
+    # Setting the main window properties
+    root.title("Jeopardy! in Python")
+    root.configure(background="#060ce9")
+    root.state("zoomed")
 
-root = tk.Tk()
+    # Adding and configuring the header row
+    root.rowconfigure(0, weight=1, minsize=100)  # Minsize set to avoid squishing
 
-# Setting the main window properties
-root.title("Jeopardy! in Python")
-root.configure(background="#060ce9")
-root.state("zoomed")
+    for i in range(6):
+        root.columnconfigure(
+            i, weight=1
+        )  # Stretch the grid into proportion by ensuring all extra column space is allocated to the widgets
 
-# Adding and configuring the header row
-root.rowconfigure(0, weight=1, minsize=100)  # Minsize set to avoid squishing
-
-for i in range(6):
-    root.columnconfigure(
-        i, weight=1
-    )  # Stretch the grid into proportion by ensuring all extra column space is allocated to the widgets
-
-    label = tk.Label(
-        root,
-        background="#060ce9",
-        borderwidth=4,
-        relief="solid",
-        font=("Bahnschrift SemiBold Condensed", 35),
-        fg="#D9D9D9",
-        text=i + 1,
-    )
-    label.grid(row=0, column=i, sticky="nsew")
-
-# Making the buttons
-buttons = {}
-for row in range(1, 6):  # Starting on row 1 (the row below the header row)!
-    root.rowconfigure(row, weight=1)
-
-    for column in range(6):
-        button = tk.Button(
+        label = tk.Label(
             root,
-            command=lambda r=row, c=column: open_question(root,  
-                                                          buttons=buttons, 
-                                                          row=r, 
-                                                          column=c, 
-                                                          on_close=lambda: question_closed(teamss)),
             background="#060ce9",
-            padx=0,
-            pady=0,
-            borderwidth=3,
+            borderwidth=4,
             relief="solid",
-            font=("Bahnschrift SemiBold Condensed", 70, "bold"),
-            fg="#E1B530",
-            text=f"${(row) * 200}",  # So row 0 is $200 and so on...
+            font=("Bahnschrift SemiBold Condensed", 35),
+            fg="#D9D9D9",
+            text=i + 1,
         )
-        buttons[(row, column)] = button
-        button.grid(row=row, column=column, sticky="nsew")
+        label.grid(row=0, column=i, sticky="nsew")
+
+    # Making the buttons
+    buttons = {}
+    for row in range(1, 6):  # Starting on row 1 (the row below the header row)!
+        root.rowconfigure(row, weight=1)
+
+        for column in range(6):
+            button = tk.Button(
+                root,
+                command=lambda r=row, c=column: open_question(root,  
+                                                            buttons=buttons, 
+                                                            row=r, 
+                                                            column=c, 
+                                                            on_close=lambda: question_closed(teamss)),
+                background="#060ce9",
+                padx=0,
+                pady=0,
+                borderwidth=3,
+                relief="solid",
+                font=("Bahnschrift SemiBold Condensed", 70, "bold"),
+                fg="#E1B530",
+                text=f"${(row) * 200}",  # So row 0 is $200 and so on...
+            )
+            buttons[(row, column)] = button
+            button.grid(row=row, column=column, sticky="nsew")
+
+            # Final initializations
+            open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
+            open_turn(teams=teamss, team_turn=0) # The modulo in opne_turn will loop back to one eventually, causing the repeated +1 logic
+            root.mainloop()
+

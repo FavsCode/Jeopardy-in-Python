@@ -2,7 +2,7 @@
 
 *Jeopardy!* in Python is exactly what it sounds like. The popular American game show, *Jeopardy!*, made for custom-playthroughs in Python! This project is targeted mostly towards classroom settings, but it can also be used in casual, work, and family environments for a shot at the game of *Jeopardy!* without all of the extra knowledge.
 
-**V0.8.3.**
+**V0.9.0.**
 
 ## Tech Stack
 
@@ -49,6 +49,10 @@ Install Git at: <https://git-scm.com/install/source>
 
 #### 2. Create and activate a virtual environment (optional, but recommended)
 
+  ```bash
+  python -m venv .venv
+  ```
+  
 ##### Windows (Command Prompt)
 
   ```bash
@@ -89,10 +93,13 @@ Jeopardy!/
 │
 ├── gui/  
 │   ├── __init__.py     # Initializes gui/ as a module
-|   ├── app.py          # The main visual generation
-|   ├── question.py     # The visual question presentation and logic
-|   └── scoreboard.py   # The scoreboard logic
-|
+│   ├── app.py          # The main visual generation
+│   ├── question.py     # The visual question presentation and logic
+│   └── scoreboard.py   # The scoreboard logic
+│
+├── tests/  
+│   └── test_app.py     # Tests for the technical functionality of app.py
+│
 ├── .gitignore          # Ignoring cache or extra files in the push
 ├── main.py             # The main entry point of the program         
 ├── README.md           # The project description and overview

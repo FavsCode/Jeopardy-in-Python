@@ -12,7 +12,7 @@ def open_question(
     """A function to open questions after button clicks and increment the score accordingly."""
     question = tk.Toplevel(root)
 
-    def exit_question():
+    def exit_question() -> None:
         question.destroy()
         on_close()
 

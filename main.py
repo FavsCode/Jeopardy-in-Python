@@ -1,4 +1,7 @@
 """main.py - The main entry point of the program."""
+from gui.app import run
+
+
 def main() -> None:
     """The main entry point of the program.
     
@@ -18,7 +21,6 @@ def main() -> None:
     teams = [i for i in range(1, teams + 1)] # type: ignore
 
     # Run the program. 
-    from gui.app import run # noqa: I001 Imported late to avoid the window's early opening
     run(teams)
 
 
