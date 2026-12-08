@@ -2,55 +2,45 @@
 import tkinter as tk
 
 
-def open_scoreboard(root, teams: list[int]) -> None:
+def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None:
     """A function to open the scoreboard of Jeopardy!"""
     # Create a secondry window linked to the main root window
-    global teamm
-    teamm = teams.copy()
-
     scoreboard = tk.Toplevel(root)
     scoreboard.protocol("WM_DELETE_WINDOW", lambda: None) # Don't allow the window to close
     scoreboard.title("Scoreboard")
     scoreboard.geometry("640x360")
     scoreboard.attributes("-topmost", True)
 
-    # Add widgets to the scoreboard by passing it as the parent
-
+    # Make the grid
     for row in range(2):
         scoreboard.rowconfigure(row, weight=1)
-        for column in range(3):
-            scoreboard.columnconfigure(column, weight=1)
-            if row == 0:
-                bg = "#060ce9"
-                fg = "#E5E5E5"
-                if row + 1 + column > len(teams):
-                    bg = "#3c3fb3"
-                    fg = "#C2C2C2"
+    for column in range(3):
+        scoreboard.columnconfigure(column, weight=1)
 
-                label = tk.Label(
-                    scoreboard,
-                    background=bg,
-                    borderwidth=4,
-                    relief="solid",
-                    font=("Bahnschrift SemiBold Condensed", 35, "bold"),
-                    fg=fg,
-                    text=f"Team {row + 1 + column}\n0",  # So row 0, column one would be is 2
-                )
-            else:
-                bg = "#060ce9"
-                fg = "#E5E5E5"
-                if row + 1 + column + 2 > len(teams):
-                    bg = "#3c3fb3"
-                    fg = "#C6CBD0"
+    # Make the incrementable score display
+    for index, team in enumerate(teams):
+        row, column = divmod(index, 3)
 
-                label = tk.Label(
-                    scoreboard,
-                    background=bg,
-                    borderwidth=4,
-                    relief="solid",
-                    font=("Bahnschrift SemiBold Condensed", 35, "bold"),
-                    fg=fg,
-                    text=f"Team {row + 1 + column + 2}\n0",  # So row 1, column one would be is 5
-                )
+        score = scores[f"Team {team}"]
 
-            label.grid(row=row, column=column, sticky="nsew")
+        display = tk.StringVar(
+            master=scoreboard,
+            value=f"Team {team}\n{score.get()}"
+        )
+
+        def update_display(*_args, score=score, display=display, team=team):
+            display.set(f"Team {team}\n${score.get()}")
+
+        score.trace_add("write", update_display)
+
+        label = tk.Label(
+            scoreboard,
+            background="#060ce9",
+            borderwidth=4,
+            relief="solid",
+            font=("Bahnschrift SemiBold Condensed", 35, "bold"),
+            fg="#E5E5E5",
+            textvariable=display
+        )
+
+        label.grid(row=row, column=column, sticky="nsew") # Keep out of loop

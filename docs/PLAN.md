@@ -19,7 +19,7 @@
 
 - [/] Make button logic (redirect to an empty screen for now)
 - [/] Make an exit button ;)
-- [ ] Track score incrementation
+- [/] Track score incrementation
 - [/] Add the ability to choose an amount of teams (2 to 6)
 - [/] Add turn-based logic
 - [/] Add a sensor to end the program for a cleared board
@@ -59,6 +59,6 @@
 **EXTRA:**
 
 - [ ] Create an auto-made answer sheet
-- [ ] Make up to 6 teams possible
+- [/] Make up to 6 teams possible
 - [ ] Add team naming
 - [ ] Final Jeopardy

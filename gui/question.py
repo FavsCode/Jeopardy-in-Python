@@ -4,6 +4,9 @@ import tkinter as tk
 
 def open_question(
         root, 
+        teams: list[int],
+        team_turn: int,
+        scores:dict[str, tk.IntVar],
         buttons: dict[tuple[int, int], tk.Button],
         row: int, 
         column: int,
@@ -13,13 +16,18 @@ def open_question(
     question = tk.Toplevel(root)
 
     def exit_question() -> None:
+        # Increment the score
+        additional_score = int(buttons[(row, column)].cget("text").strip("$")) # The value of the button
+        scores[f'Team {team_turn % len(teams) + 1}'].set(scores[f'Team {team_turn % len(teams) + 1}'].get() + additional_score)
+        
+        # Close te question
         question.destroy()
         on_close()
 
-    score = 0
+    
     # Disable the button after use
     buttons[(row, column)].config(state=tk.DISABLED)
-    score += int(buttons[(row, column)].cget("text").strip("$"))
+    
     question.protocol("WM_DELETE_WINDOW", exit_question) # Closing the window with the X still changes the current team
 
     question.title("QUESTION")

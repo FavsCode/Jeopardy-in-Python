@@ -76,14 +76,10 @@ buttons = {}
 
 def run(teams: list[int]) -> None:
     """Begin the board checking loop and run the program."""
-    global teamss
-    teamss = teams.copy()
-
-    global root, buttons
+    # Setting the main window properties
+    global root, buttons # VERY IMPORTANT. 
     root = tk.Tk()
     
-
-    # Setting the main window properties
     root.title("Jeopardy! in Python")
     root.configure(background="#060ce9")
     root.state("zoomed")
@@ -115,11 +111,14 @@ def run(teams: list[int]) -> None:
         for column in range(6):
             button = tk.Button(
                 root,
-                command=lambda r=row, c=column: open_question(root,  
+                command=lambda r=row, c=column: open_question(root,
+                                                            teams=teams,
+                                                            team_turn=num_turn.get(),
+                                                            scores=scores,
                                                             buttons=buttons, 
                                                             row=r, 
                                                             column=c, 
-                                                            on_close=lambda: question_closed(teamss)),
+                                                            on_close=lambda: question_closed(teams)),
                 background="#060ce9",
                 padx=0,
                 pady=0,
@@ -132,8 +131,12 @@ def run(teams: list[int]) -> None:
             buttons[(row, column)] = button
             button.grid(row=row, column=column, sticky="nsew")
 
-            # Final initializations
-            open_scoreboard(root, teams=teamss) # The inital functions also initialize the root
-            open_turn(teams=teamss, team_turn=0) # The modulo in opne_turn will loop back to one eventually, causing the repeated +1 logic
-            root.mainloop()
+    # Initialize the scores
+    scores = {}
+    for i in teams:
+        scores[f'Team {i}'] = tk.IntVar(master=root, value=0) # Starting at team 1
 
+    # Final initializations p.s. open_turn intializes num_turn, which open_scorenboard needs
+    open_turn(teams=teams, team_turn=0) # The modulo in open_turn will loop back to one eventually, causing the repeated +1 logic.
+    open_scoreboard(root, teams=teams, scores=scores) # The inital functions also initialize the root. Score possibly unbound?
+    root.mainloop()
