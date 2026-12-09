@@ -52,9 +52,9 @@ def open_turn(
 def question_closed(teams):
     num_turn.set(num_turn.get()+1)
     vis_turn.set(f"Team {num_turn.get() % len(teams) + 1}")
-    check_done()
+    check_done(teams)
 
-def check_done() -> None:
+def check_done(teams: dict[str, int]) -> None:
     """Checks if the board is cleared."""
     if all(button.cget("state") == tk.DISABLED for button in buttons.values()):
         done = tk.Toplevel(root)
@@ -64,6 +64,11 @@ def check_done() -> None:
         done.state("zoomed")
 
         done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
+
+        # Caclulate the winning team. get withou parentheses allows it to be called on each key
+        winning_team = max(teams, key=teams.get)
+        winning_team_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text=f"{winning_team} won!\nAt {teams[winning_team]} points!")
+
         done_text.pack()
 
         
