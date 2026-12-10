@@ -66,7 +66,9 @@ def check_done(scores: dict[str, tk.IntVar]) -> None:
         done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
 
         # Caclulate the winning team. get withou parentheses allows it to be called on each key
+        print(scores)
         winning_team = max(scores, key=lambda team: scores[team].get())
+        print(winning_team)
         winning_team_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text=f"{winning_team} won!\nAt {scores[winning_team].get()} points!")
 
         done_text.pack()
@@ -75,6 +77,10 @@ def check_done(scores: dict[str, tk.IntVar]) -> None:
         root.after( # type:ignore
             5000, root.destroy #type:ignore root will not be None when the program is run
         )  # After 5 seconds of the "Done" screen, end the program
+
+def disable_all_buttons():
+    for button in buttons.values():
+        button.config(state=tk.DISABLED)
 
 root = None
 buttons = {}

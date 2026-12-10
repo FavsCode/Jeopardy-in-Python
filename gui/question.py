@@ -20,7 +20,7 @@ def open_question(
         additional_score = int(buttons[(row, column)].cget("text").strip("$")) # The value of the button
         scores[f'Team {team_turn % len(teams) + 1}'].set(scores[f'Team {team_turn % len(teams) + 1}'].get() + additional_score)
         
-        # Close te question
+        # Close the question
         question.destroy()
         on_close()
 

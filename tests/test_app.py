@@ -1,49 +1,61 @@
-import random
 import tkinter as tk
+from random import randint
 
 import pytest
 
 from gui import app
 
-TEAMS = [i for i in range(1, random.randint(2, 6) + 1)]
 
 @pytest.fixture
-def root():
+def root(monkeypatch):
     window = tk.Tk()
     window.withdraw()
 
+    # Temporarily overriding the og file's globals
+    monkeypatch.setattr(app, "root", window)
     yield window
 
-    # Window possibly already destroyed in test_check_done
+    # Window possibly already destroyed in test_check_done()
     try:
         window.destroy()
     except tk.TclError:
         pass
 
-def test_open_turn_inital_display(root):
-    team_turn = random.randint(1, 100)
-    win_turn = app.open_turn(teams=TEAMS, team_turn=team_turn)
+@pytest.fixture
+def setup(root):
+    global TEAMS, TEAM_TURN, SCORES
+    TEAMS = [i for i in range(1, randint(2, 6) + 1)]
+    TEAM_TURN = randint(1, 100)
+    SCORES = {}
+    for i in TEAMS:
+        SCORES[f"Team {i}"] = tk.IntVar(master=root, value=randint(0, 5000))
+
+    print(f"Team turn: {TEAM_TURN}. TEAMS: {TEAMS}.")
+    print(f"Scores: {[i for i in SCORES]}, {[i for i in SCORES.values()]}")
+
+
+def test_turn_display(setup):
+    win_turn = app.open_turn(teams=TEAMS, team_turn=TEAM_TURN)
 
     for widget in win_turn.winfo_children():
         if isinstance(widget, tk.Label):
-            print(f"Team turn: {team_turn}. TEAMS: {TEAMS}.") # Allows for further traceback in the case of test failure
-            assert f"Team {team_turn % len(TEAMS) + 1}" == win_turn.getvar(widget.cget("textvariable"))
+            assert f"Team {TEAM_TURN % len(TEAMS) + 1}" == win_turn.getvar(widget.cget("textvariable"))
 
-def test_check_done(root, monkeypatch):
-    buttons = {}
-    for i in range(1, 6):
-        button = tk.Button(
-            root
-        )
-        button.config(state=tk.DISABLED)
-        buttons[i] = button
-        button.pack()
+def test_turn_incrementation(root, setup, monkeypatch):
+    scores_copy = {
+    team: tk.IntVar(master=root, value=score.get())
+    for team, score in SCORES.items()
+}   
+    app.open_turn(TEAMS, TEAM_TURN) # open_turn intiializes num_turn
+    monkeypatch.setattr(target=app, name="num_turn", value=tk.IntVar(root, TEAM_TURN))
+    app.question_closed(scores_copy)
 
-    # Temporarily overriding the og file's globals
-    monkeypatch.setattr(app, "root", root)
-    monkeypatch.setattr(app, "buttons", buttons)
+    assert app.num_turn.get() == TEAM_TURN+1
+    assert app.vis_turn.get() == f"Team {app.num_turn.get() % len(SCORES) + 1}" # By now, theoretically, app.num_turn.get() is verified as correct
 
-    app.check_done()
+def test_check_done(setup, root):
+    app.disable_all_buttons() # The check_done function checks if all buttons are disabled
+    app.check_done(SCORES)
 
     # Hide the window
     for widget in root.winfo_children():
