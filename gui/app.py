@@ -49,12 +49,12 @@ def open_turn(
 
     return win_turn
 
-def question_closed(teams):
+def question_closed(scores):
     num_turn.set(num_turn.get()+1)
-    vis_turn.set(f"Team {num_turn.get() % len(teams) + 1}")
-    check_done(teams)
+    vis_turn.set(f"Team {num_turn.get() % len(scores) + 1}")
+    check_done(scores)
 
-def check_done(teams: dict[str, int]) -> None:
+def check_done(scores: dict[str, tk.IntVar]) -> None:
     """Checks if the board is cleared."""
     if all(button.cget("state") == tk.DISABLED for button in buttons.values()):
         done = tk.Toplevel(root)
@@ -66,11 +66,11 @@ def check_done(teams: dict[str, int]) -> None:
         done_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text="All Done!")
 
         # Caclulate the winning team. get withou parentheses allows it to be called on each key
-        winning_team = max(teams, key=teams.get)
-        winning_team_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text=f"{winning_team} won!\nAt {teams[winning_team]} points!")
+        winning_team = max(scores, key=lambda team: scores[team].get())
+        winning_team_text = tk.Label(done, bg="#060ce9", fg="#E1B530", text=f"{winning_team} won!\nAt {scores[winning_team].get()} points!")
 
         done_text.pack()
-
+        winning_team_text.pack()
         
         root.after( # type:ignore
             5000, root.destroy #type:ignore root will not be None when the program is run
@@ -123,7 +123,7 @@ def run(teams: list[int]) -> None:
                                                             buttons=buttons, 
                                                             row=r, 
                                                             column=c, 
-                                                            on_close=lambda: question_closed(teams)),
+                                                            on_close=lambda: question_closed(scores)),
                 background="#060ce9",
                 padx=0,
                 pady=0,
