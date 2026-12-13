@@ -11,7 +11,7 @@ def open_question(
         row: int, 
         column: int,
         on_close
-) -> None:
+):
     """A function to open questions after button clicks and increment the score accordingly."""
     question = tk.Toplevel(root)
 
@@ -45,3 +45,4 @@ def open_question(
         text="Exit",
     )
     exit_button.pack(side="bottom", anchor="e", ipadx=15)
+    return exit_question
