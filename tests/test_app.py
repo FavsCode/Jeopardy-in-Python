@@ -28,6 +28,11 @@ def test_turn_incrementation(root, monkeypatch, setup):
 
 def test_check_done(root, setup):
     _, _, SCORES = setup
+    app.buttons = {
+        (row, column): tk.Button(root, state=tk.DISABLED)
+        for row in range(1, 6)
+        for column in range(6)
+    }
     app.disable_all_buttons() # The check_done function checks if all buttons are disabled
     app.check_done(SCORES)
 
@@ -36,12 +41,9 @@ def test_check_done(root, setup):
         if isinstance(widget, tk.Toplevel):
             widget.withdraw()
 
-    root.mainloop() # Allows Tkinter time to pass
+    # Let Tkinter time pass
+    root.mainloop()
 
-    # Check if the window was destroyed
-    try:
+    with pytest.raises(tk.TclError):
         root.winfo_exists()
-    except tk.TclError:
-        print(":)")
-    else:
-        pytest.fail(":(")
+

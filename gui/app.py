@@ -33,9 +33,9 @@ def open_turn(
 
     # (numerical/visual) Turn management logic
     global num_turn, vis_turn # Idk how else to solve the problem of the turn-based dependencies
-    num_turn = tk.IntVar(value=team_turn)  # IntVar semi-auto increments
+    num_turn = tk.IntVar(master=root, value=team_turn)  # IntVar semi-auto increments
     vis_turn = tk.StringVar(
-        value=f"Team {num_turn.get() % len(teams) + 1}"
+        master=root, value=f"Team {num_turn.get() % len(teams) + 1}"
     )  # Loops back around the team selector once the current turn exceeds the # of teams
 
     vis_turn_label = tk.Label(
@@ -56,7 +56,7 @@ def question_closed(scores):
 
 def check_done(scores: dict[str, tk.IntVar]) -> None:
     """Checks if the board is cleared."""
-    if all(button.cget("state") == tk.DISABLED for button in buttons.values()):
+    if buttons and all(button.cget("state") == tk.DISABLED for button in buttons.values()):
         done = tk.Toplevel(root)
 
         done.title("DONE!")
@@ -85,7 +85,7 @@ def disable_all_buttons():
 root = None
 buttons = {}
 
-def run(teams: list[int]) -> None:
+def run(teams: list[int], questions: dict[tuple[int, int], tuple[str, str]]) -> None:
     """Begin the board checking loop and run the program."""
     # Setting the main window properties
     global root, buttons # VERY IMPORTANT. 
@@ -129,6 +129,7 @@ def run(teams: list[int]) -> None:
                                                             buttons=buttons, 
                                                             row=r, 
                                                             column=c, 
+                                                            questions=questions,
                                                             on_close=lambda: question_closed(scores)),
                 background="#060ce9",
                 padx=0,
