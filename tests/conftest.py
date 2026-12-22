@@ -13,6 +13,7 @@ def root(monkeypatch):
 
     # Temporarily overriding the og file's globals
     monkeypatch.setattr(app, "root", window)
+    monkeypatch.setattr(app, "buttons", {})
     yield window
 
     # Window possibly already destroyed in test_check_done()

@@ -19,6 +19,7 @@ def test_question_closes(root, monkeypatch, setup):
 
     close_func = question.open_question(root=root, 
                            teams=TEAMS, 
+                           questions={(1, 1): ("question", "answer")},
                            team_turn=TEAM_TURN, 
                            scores=SCORES, 
                            buttons=buttons, 
@@ -49,6 +50,7 @@ def test_button_disables(root, setup):
             button.grid(row=row, column=column)
 
     question.open_question(root=root, 
+                           questions={(1, 1): ("question", "answer")},
                            teams=TEAMS, 
                            team_turn=TEAM_TURN, 
                            scores=SCORES, 
