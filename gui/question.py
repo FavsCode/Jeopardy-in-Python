@@ -35,15 +35,23 @@ def open_question(
     question.configure(background="#060ce9")
     question.state("zoomed")
 
-    label = tk.Label(
+    ask = tk.Label(
                 question,
                 background="#060ce9",
                 font=("Georgia Bold", 35),
                 fg="#D9D9D9",
-                text=questions[(1, 1)][0],
+                text=questions[(row, column)][0]
             )
-    label.pack(side="top")
-    
+    answer = tk.Label(
+                question,
+                background="#060ce9",
+                font=("Georgia Bold", 35),
+                fg="#E1B530",
+                text=questions[(row, column)][1]
+            )
+    ask.pack(side="top")
+    answer.pack_forget()
+
     exit_button = tk.Button(
         question,
         command=exit_question,
@@ -52,7 +60,33 @@ def open_question(
         relief="solid",
         font=("Candara", 35),
         fg="#E1B530",
-        text="Exit",
+        text="Exit"
     )
     exit_button.pack(side="bottom", anchor="e", ipadx=15)
+
+    # Answer reveal countdown
+    seconds = tk.IntVar(value=20) # The amount of seconds used in online Jeopardy!
+    mins, secs = divmod(seconds.get(), 60) 
+    time_str = tk.StringVar(value=f"Time Remaining:\n{mins:02d}:{secs:02d}")
+
+    timer = tk.Label(
+                question,
+                background="#060ce9",
+                font=("Georgia Bold", 35),
+                fg="#E1B530",
+                textvariable=time_str
+            )
+    timer.pack(side='left')
+
+    def tick():
+        remaining = seconds.get()
+        time_str.set(f"{remaining // 60:02d}:{remaining % 60:02d}")
+
+        if remaining > 0:
+            seconds.set(remaining - 1)
+            question.after(1000, tick)
+        else:
+            answer.pack(side="bottom", anchor='center')
+
+    tick()
     return exit_question

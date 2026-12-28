@@ -27,25 +27,25 @@
 
 ### Mid-level UI
 
-- [ ] Add text placeholders on questions
+- [/] Add text placeholders on questions
 - [/] Add "team selected" up top
-- [ ] Add timer placeholder (visual number countdown)
+- [/] Add timer placeholder (visual number countdown)
 - [ ] Add right/wrong buttons
 - [ ] Add right/wrong glow (screen fills with red or green and the words for a few seconds)
 
 ### Mid-level Logic
 
-- [ ] Add category inputting (light work)
-- [ ] Add question/answer inputting (answers don't do anything rn)
-- [ ] Add timer logic
+- [/] Add category inputting (light work)
+- [/] Add question/answer inputting (answers don't do anything rn)
+- [/] Add timer logic
 - [ ] Add right/wrong button logic (currently both work like the exit button)
 - [ ] Remove exit button
 
 ### End UI
 
-- [ ] Add answer screen after the "right" glow just to see the verbatim answer
-- [ ] Add an exit button for it! (save the logic from earlier!)
-- [ ] Add a "steal?" question that covers the screen after the "wrong" glow and prompts the user to select yes or no
+- [X] Add answer screen after the "right" glow just to see the verbatim answer
+- [X] Add an exit button for it! (save the logic from earlier!)
+- [X] Add a "steal?" question that covers the screen after the "wrong" glow and prompts the user to select yes or no
 
 ### End Logic (sorry! Everything gets more vague down the line)
 
