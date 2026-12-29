@@ -24,7 +24,7 @@ def open_turn(
     win_turn.attributes("-topmost", True)
 
     width = 320
-    length = 180
+    length = 100
 
     win_turn.geometry(str(width) + "x" + str(length))
     win_turn.configure(background="#060ce9")

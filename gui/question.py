@@ -16,20 +16,24 @@ def open_question(
     """A function to open questions after button clicks and increment the score accordingly."""
     question = tk.Toplevel(root)
 
-    def exit_question() -> None:
-        # Increment the score
-        additional_score = int(buttons[(row, column)].cget("text").strip("$")) # The value of the button
-        scores[f'Team {team_turn % len(teams) + 1}'].set(scores[f'Team {team_turn % len(teams) + 1}'].get() + additional_score)
-        
+    def exit_question_wrong() -> None:
         # Close the question
         question.destroy()
         on_close()
 
+    def exit_question_right() -> None:
+            # Increment the score
+            additional_score = int(buttons[(row, column)].cget("text").strip("$")) # The value of the button
+            scores[f'Team {team_turn % len(teams) + 1}'].set(scores[f'Team {team_turn % len(teams) + 1}'].get() + additional_score)
+            
+            # Close the question
+            question.destroy()
+            on_close()
     
     # Disable the button after use
     buttons[(row, column)].config(state=tk.DISABLED)
     
-    question.protocol("WM_DELETE_WINDOW", exit_question) # Closing the window with the X still changes the current team
+    question.protocol("WM_DELETE_WINDOW", exit_question_wrong) # Closing the window with the X still changes the current team
 
     question.title("QUESTION")
     question.configure(background="#060ce9")
@@ -52,20 +56,32 @@ def open_question(
     ask.pack(side="top")
     answer.pack_forget()
 
-    exit_button = tk.Button(
+    wrong_button = tk.Button(
         question,
-        command=exit_question,
-        background="#060ce9",
+        command=exit_question_wrong,
+        background="#FF3131",
         borderwidth=2,
         relief="solid",
         font=("Candara", 35),
         fg="#E1B530",
-        text="Exit"
+        text="WRONG/TIMEOUT!"
     )
-    exit_button.pack(side="bottom", anchor="e", ipadx=15)
+
+    right_button = tk.Button(
+            question,
+            command=exit_question_right,
+            background="#39FF14",
+            borderwidth=2,
+            relief="solid",
+            font=("Candara", 35),
+            fg="#E1B530",
+            text="RIGHT!"
+        )
+    wrong_button.pack(side="bottom", anchor="e", ipadx=15)
+    right_button.pack(side="bottom", anchor="w", ipadx=15,)
 
     # Answer reveal countdown
-    seconds = tk.IntVar(value=20) # The amount of seconds used in online Jeopardy!
+    seconds = tk.IntVar(value=10) # The amount of seconds used in online Jeopardy!
     mins, secs = divmod(seconds.get(), 60) 
     time_str = tk.StringVar(value=f"Time Remaining:\n{mins:02d}:{secs:02d}")
 
@@ -86,7 +102,7 @@ def open_question(
             seconds.set(remaining - 1)
             question.after(1000, tick)
         else:
-            answer.pack(side="bottom", anchor='center')
+            answer.pack(padx=(0, 150), side="bottom", anchor='center')
 
     tick()
-    return exit_question
+    return exit_question_right # For testing, I believe
