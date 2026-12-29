@@ -66,7 +66,7 @@ def check_done(scores: dict[str, tk.IntVar]) -> None:
         done_text = tk.Label(done, 
                              bg="#060ce9", 
                              fg="#E1B530",
-                             font=("Candara", 50), 
+                             font=("Candara", 105), 
                              text="All Done!",
                              )
 
@@ -77,8 +77,8 @@ def check_done(scores: dict[str, tk.IntVar]) -> None:
         winning_team_text = tk.Label(done, 
                                      bg="#060ce9", 
                                      fg="#E1B530", 
-                                     font=("Candara", 35),
-                                     text=f"{winning_team} won!\nAt {scores[winning_team].get()} points!"
+                                     font=("Candara", 70),
+                                     text=f"\n{winning_team} won!\nAt {scores[winning_team].get()} points!"
                                      )
 
         done_text.pack()
