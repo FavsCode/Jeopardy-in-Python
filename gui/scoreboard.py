@@ -1,4 +1,5 @@
 '''scoreboard.py - The technical and visual score logic of Jeopardy! in Python.'''
+import math
 import tkinter as tk
 
 
@@ -8,18 +9,20 @@ def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None
     scoreboard = tk.Toplevel(root)
     scoreboard.protocol("WM_DELETE_WINDOW", lambda: None) # Don't allow the window to close
     scoreboard.title("Scoreboard")
-    scoreboard.geometry("640x360")
+    columns = min(3, len(teams)) or 1
+    rows = math.ceil(len(teams) / columns)
+    scoreboard.geometry(f"{columns * 320}x{rows * 180}")
     scoreboard.attributes("-topmost", True)
 
     # Make the grid
-    for row in range(2):
+    for row in range(rows):
         scoreboard.rowconfigure(row, weight=1)
-    for column in range(3):
+    for column in range(columns):
         scoreboard.columnconfigure(column, weight=1)
 
     # Make the incrementable score display
     for index, team in enumerate(teams):
-        row, column = divmod(index, 3)
+        row, column = divmod(index, columns)
 
         score = scores[f"Team {team}"]
 
@@ -44,3 +47,10 @@ def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None
         )
 
         label.grid(row=row, column=column, sticky="nsew") # Keep out of loop
+
+        def resize_label(event, label=label):
+            # Keep the two-line score readable as its grid cell changes size.
+            font_size = max(10, min(35, int(min(event.width, event.height) / 5)))
+            label.configure(font=("Bahnschrift SemiBold Condensed", font_size, "bold"))
+
+        label.bind("<Configure>", resize_label)
