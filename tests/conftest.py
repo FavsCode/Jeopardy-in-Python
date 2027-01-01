@@ -1,4 +1,5 @@
 import tkinter as tk
+from collections.abc import Generator
 from random import randint
 
 import pytest
@@ -7,23 +8,26 @@ from gui import app
 
 
 @pytest.fixture
-def root(monkeypatch):
+def root(monkeypatch: pytest.MonkeyPatch) -> Generator[tk.Tk, None, None]:
+    # print("CREATING ROOT")
     window = tk.Tk()
+    # print("ROOT CREATED")
+
     window.withdraw()
 
-    # Temporarily overriding the og file's globals
     monkeypatch.setattr(app, "root", window)
     monkeypatch.setattr(app, "buttons", {})
+
     yield window
 
-    # Window possibly already destroyed in test_check_done()
+    # print("DESTROYING ROOT")
     try:
         window.destroy()
     except tk.TclError:
         pass
 
 @pytest.fixture
-def setup(root):
+def setup(root: tk.Tk) -> tuple[list[int], int, dict[str, tk.IntVar]]:
     TEAMS = [i for i in range(1, randint(2, 6) + 1)]
     TEAM_TURN = randint(1, 100)
     SCORES = {}

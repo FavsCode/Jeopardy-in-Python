@@ -1,13 +1,24 @@
-'''scoreboard.py - The technical and visual score logic of Jeopardy! in Python.'''
+"""scoreboard.py - The technical and visual score logic of Jeopardy! in Python."""
+
 import math
 import tkinter as tk
 
 
-def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None:
-    """A function to open the scoreboard of Jeopardy!"""
+def open_scoreboard(
+    root: tk.Tk, teams: list[int], scores: dict[str, tk.IntVar]
+) -> None:
+    """A function to open the scoreboard of Jeopardy!
+
+    Args:
+        root (tk.Tk): The root window.
+        teams (list[int]): The number of teams in play.
+        scores (dict[str, tk.IntVar]): Each team's score.
+    """
     # Create a secondry window linked to the main root window
     scoreboard = tk.Toplevel(root)
-    scoreboard.protocol("WM_DELETE_WINDOW", lambda: None) # Don't allow the window to close
+    scoreboard.protocol(
+        "WM_DELETE_WINDOW", lambda: None
+    )  # Don't allow the window to close
     scoreboard.title("Scoreboard")
     columns = min(3, len(teams)) or 1
     rows = math.ceil(len(teams) / columns)
@@ -26,10 +37,7 @@ def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None
 
         score = scores[f"Team {team}"]
 
-        display = tk.StringVar(
-            master=scoreboard,
-            value=f"Team {team}\n{score.get()}"
-        )
+        display = tk.StringVar(master=scoreboard, value=f"Team {team}\n{score.get()}")
 
         def update_display(*_args, score=score, display=display, team=team):
             display.set(f"Team {team}\n${score.get()}")
@@ -43,10 +51,10 @@ def open_scoreboard(root, teams: list[int], scores:dict[str, tk.IntVar]) -> None
             relief="solid",
             font=("Bahnschrift SemiBold Condensed", 35, "bold"),
             fg="#E5E5E5",
-            textvariable=display
+            textvariable=display,
         )
 
-        label.grid(row=row, column=column, sticky="nsew") # Keep out of loop
+        label.grid(row=row, column=column, sticky="nsew")  # Keep out of loop
 
         def resize_label(event, label=label):
             # Keep the two-line score readable as its grid cell changes size.

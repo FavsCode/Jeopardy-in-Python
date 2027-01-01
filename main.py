@@ -1,4 +1,4 @@
-"""Command-line setup and entry point for the Jeopardy! game."""
+"""main.py - Command-line setup and entry point for the Jeopardy! game."""
 
 from gui.app import run
 from memory import (
@@ -12,7 +12,14 @@ from memory import (
 
 
 def ask_yes_no(prompt: str) -> bool:
-    """Return True for yes and False for no, reprompting on invalid input."""
+    """Return True for yes and False for no, reprompting on invalid input.
+
+    Args:
+        prompt (str): The answer of the user to the prompt.
+
+    Returns:
+        bool: Whether the user answered 'yes' (True) or 'no' (False)
+    """
     while True:
         answer = input(prompt).strip().lower()
         if answer in {"y", "yes"}:
@@ -23,7 +30,7 @@ def ask_yes_no(prompt: str) -> bool:
 
 
 def main() -> None:
-    """Collect game setup and launch the board."""
+    """Collect game setup and launch the board. The entrypoint of Jeopardy! in Python."""
     saved_headers = load_header_set()
     if saved_headers is not None and ask_yes_no(
         "Would you like to use last round's headers (y) or create your own (n)? "
@@ -51,7 +58,9 @@ def main() -> None:
 
     while True:
         try:
-            team_count = int(input("How many teams would you like to play with (2–6)? "))
+            team_count = int(
+                input("How many teams would you like to play with (2–6)? ")
+            )
         except ValueError:
             print("Please enter a whole number from 2 to 6.")
             continue

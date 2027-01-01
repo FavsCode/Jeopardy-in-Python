@@ -2,14 +2,16 @@
 
 *Jeopardy!* in Python is exactly what it sounds like. The popular American game show, *Jeopardy!*, made for custom-playthroughs in Python! This project is targeted mostly towards classroom settings, but it can also be used in casual, work, and family environments for a shot at the game of *Jeopardy!* without all of the extra knowledge.
 
-**V0.15.2.**
+**V1.0.0.**
 
 ## Tech Stack
 
-- Python
-- Tkinter
+- **Language:** Python
+- **GUI Framework:** Tkinter
+- **Testing:** pytest
+- **Version Control:** Git, GitHub
 
-## Current Functionality
+## Functionality
 
 A fairly accurate copy of *Jeopardy!* adapted for a classroom setting with teams, scores, leaderboards, winner calculating, and interactivity.
 
@@ -23,7 +25,7 @@ A fairly accurate copy of *Jeopardy!* adapted for a classroom setting with teams
 
 **And possibly...**
 
-- An automatically generated answer sheet
+- An automatically generated answer sheet (for program use)
 - Up to 6 teams in play
 - Team naming
 - *Final Jeopardy!*
@@ -34,7 +36,7 @@ Please use your device's terminal to run the application
 
 ### Make sure you have Git and Python installed to run the program
 
-Install Git at: <https://git-scm.com/install/source>
+Install Git at: <https://git-scm.com/install>
 Install Python at: <https://www.python.org/downloads>
 
 #### 1. Clone/Download the repository
@@ -53,19 +55,19 @@ Install Python at: <https://www.python.org/downloads>
 ##### Windows (Command Prompt)
 
   ```bash
-  venv\Scripts\activate.bat
+  .venv\Scripts\activate.bat
   ```
 
 ##### Windows (PowerShell)
 
   ```bash
-  .\venv\Scripts\Activate.ps1
+  .\.venv\Scripts\Activate.ps1
   ```
 
 ##### Linux/macOS
 
   ```bash
-  source venv/bin/activate
+  source .venv/bin/activate
   ```
 
 #### 3. Install the required dependencies
@@ -78,6 +80,18 @@ Install Python at: <https://www.python.org/downloads>
 
   ```bash
   python main.py
+  ```
+
+**Usage Tip:** You can resize the floating windows and drag them around!
+
+## Usage Troubleshooting
+
+  1. *If steps 2 or 4 aren't working, try replacing the word 'python' with 'py'*
+  2. *If PowerShell isn't allowing you to run the commands, try running the following:*
+
+```bash
+      .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+      .\.venv\Scripts\python.exe main.py
   ```
 
 ## Project Structure

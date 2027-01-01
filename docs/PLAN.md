@@ -58,7 +58,7 @@
 
 **EXTRA:**
 
-- [ ] Create an auto-made answer sheet
+- [/] Create an auto-made answer sheet
 - [/] Make up to 6 teams possible
 - [(future)] Add team naming
 - [(future)] Final Jeopardy
